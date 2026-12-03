@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Usage — iPhone widget preview</title>
+<meta name="description" content="Preview six iPhone widgets for AI allowances, activity and reset times. Pick a Home Screen or Lock Screen layout.">
+<meta property="og:title" content="How much AI usage do you have left?"><meta property="og:description" content="Explore six iPhone widget layouts for usage and reset times."><meta property="og:image" content="https://ben-roadtoglory.github.io/ai-usage-preview/medium.png">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07090e;color:#f6f8fc;font:17px/1.55 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:0 5%}nav,nav div,.actions{display:flex;align-items:center;gap:14px}nav{justify-content:space-between;padding:25px 0;font-weight:650;letter-spacing:-.03em}nav img{width:42px;border-radius:11px}a{color:#b6d7ff;text-decoration:none}a:hover{text-decoration:underline}nav a{font-size:14px}.hero{display:grid;grid-template-columns:1fr 1.12fr;gap:5%;align-items:center;padding:6vh 0 9vh}h1{font-size:clamp(46px,5.5vw,76px);letter-spacing:-.065em;line-height:1.01;margin:20px 0 24px}p{color:#bac1cf;max-width:43ch}.eyebrow{font-size:14px;font-weight:600;color:#9bbffa}.actions{margin-top:32px;flex-wrap:wrap;font-size:15px;font-weight:600}.primary{border-radius:50px;padding:13px 21px;color:#081326;background:#d9eaff}figure{margin:0;background:radial-gradient(ellipse at 80% 15%,#506b93,transparent 57%),radial-gradient(ellipse at 15% 85%,#283d66,transparent 65%),#131827;border:1px solid #ffffff26;border-radius:36px;overflow:hidden;text-align:center;padding:22px 12px 18px}.stage{height:clamp(300px,37vw,423px);display:grid;place-items:center}.stage img{max-width:94%;max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 28px #0005)}.choices{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}button{cursor:pointer;border-radius:24px;background:#09111f66;border:1px solid #ffffff24;padding:8px 13px;color:white;font:inherit;font-size:13px}button[aria-pressed=true]{background:white;color:#101520}figcaption{font-size:13px;color:#d0daeb;margin:14px 0 0}section{border-top:1px solid #ffffff20;display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:34px 0 44px}h2{font-size:20px;letter-spacing:-.03em;margin:0}section p,footer{font-size:15px}footer{color:#9aa5b8;padding-bottom:35px}button:focus-visible,a:focus-visible{outline:3px solid #74bfff;outline-offset:3px}@media(max-width:800px){.hero,section{grid-template-columns:1fr;gap:28px}.hero{padding:20px 0 38px}h1{font-size:clamp(44px,10vw,64px)}.stage{height:310px}.stage img{max-height:290px}section p{margin-bottom:0}nav{padding:20px 0}.actions{margin-top:20px}}
+</style></head>
+<body><main><nav><div><img src="icon.png" alt="">AI Usage</div><a href="https://github.com/Ben-roadtoglory/ai-usage-preview">View on GitHub ↗</a></nav>
+<div class="hero"><div><span class="eyebrow">iPhone · In development</span><h1>How much AI usage is left?</h1>
+<p>Check your remaining allowance and see when it resets, right on your Home Screen or Lock Screen.</p>
+<div class="actions"><a class="primary" href="https://github.com/Ben-roadtoglory/ai-usage-preview#ai-usage-for-iphone">Follow the launch</a><a href="https://github.com/Ben-roadtoglory/ai-usage-preview/issues/new">Suggest a feature ↗</a></div>
+</div>
+<figure><div class="stage"><img id="preview" src="medium.png" width="425" alt="Medium Home Screen widget showing two sample allowances"></div><div class="choices" role="group" aria-label="Choose a widget size"></div><figcaption aria-live="polite">Home Screen · Medium · Sample data</figcaption></figure></div>
+<section><div><h2>Pick your providers</h2><p>Track one service or fit six on a small widget. Choose a different set for your Lock Screen.</p></div><div><h2>Plan your next session</h2><p>Read the reset time in days and hours. See token totals, peak days and streaks when available.</p></div><div><h2>Choose how to sync</h2><p>Personal Codex sync uses a Mac and iCloud Drive. You can also use supported API reports, compatible feeds or manual readings.</p></div></section>
+<footer>Planned as a free download for iOS 17 and later. Updates depend on your source and iOS. AI Usage is independent of the providers shown.</footer></main>
+<script>
+const image=document.querySelector('#preview');
+const options=document.querySelector('.choices');
+const sizes=[['Small',220],['Medium',425],['Large',316],['Inline',270],['Circular',104],['Rectangular',248]];
+sizes.forEach(([name,width],index)=>{
+ const button=document.createElement('button');
+ button.textContent=name;
+ button.setAttribute('aria-pressed',String(index===1));
+ button.onclick=()=>{
+  for(const item of options.children)item.setAttribute('aria-pressed',String(item===button));
+  const screen=index<3?'Home Screen':'Lock Screen';
+  image.src=name.toLowerCase()+'.png';
+  image.width=width;
+  image.alt=name+' '+screen+' usage preview';
+  document.querySelector('figcaption').textContent=screen+' · '+name+' · Sample data';
+ };
+ options.append(button);
+});
+</script></body></html>
