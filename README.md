@@ -20,6 +20,10 @@ Select **Watch → Custom → Releases** at the top of this repository, then app
 | [Medium](https://ben-roadtoglory.github.io/ai-usage-preview/?layout=medium#widgets) compares stats and allowances. | [Circular](https://ben-roadtoglory.github.io/ai-usage-preview/?layout=circular#widgets) shows one gauge. |
 | [Large](https://ben-roadtoglory.github.io/ai-usage-preview/?layout=large#widgets) shows up to six cards per page. | [Rectangular](https://ben-roadtoglory.github.io/ai-usage-preview/?layout=rectangular#widgets) adds a countdown and activity. |
 
+## How often does the widget refresh?
+
+[Try two sample updates in your browser](https://ben-roadtoglory.github.io/ai-usage-preview/widget-refresh.html). Skip ahead one minute and tap **Sync now**. Then skip ahead to the next five-minute mark and check again. The example shows why the countdown and the percentage can change at different times.
+
 ## Read your own numbers
 
 A provider showing 26% used has 74% left. [Find your Codex usage and reset time](https://ben-roadtoglory.github.io/ai-usage-preview/codex-limits.html), then try the calculator. The numbers you enter stay in the browser tab.

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091011">
+<title>Why an iPhone widget timer moves while usage stays the same | AI Usage</title>
+<meta name="description" content="Try an interactive example of a reset timer and a provider reading. Learn when to tap Sync now and how WidgetKit schedules iPhone updates.">
+<link rel="canonical" href="https://ben-roadtoglory.github.io/ai-usage-preview/widget-refresh.html">
+<meta property="og:title" content="Why did my timer move but my usage stay the same?">
+<meta property="og:description" content="Try two five-minute updates in a few seconds. See exactly what Sync now checks.">
+<meta property="og:image" content="https://ben-roadtoglory.github.io/ai-usage-preview/social.jpg">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ben-roadtoglory.github.io/ai-usage-preview/widget-refresh.html">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<style>
+#lab{margin:32px 0;border:1px solid #bddde43d;border-radius:28px;background:linear-gradient(120deg,#202f38,#102422);padding:clamp(16px,4vw,36px)}
+#lab h2{font-size:22px;margin:0 0 20px}
+#lab .readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#lab .stat{font-size:clamp(24px,5.4vw,44px);font-weight:650;letter-spacing:-.055em;line-height:1.3;font-variant-numeric:tabular-nums}
+#lab .metric{color:#bfd3da;font-size:14px}
+#lab .stat:first-child{color:var(--mint)}
+#lab .buttons{display:flex;flex-wrap:wrap;gap:10px;margin:21px 0 0}
+#lab button{padding:11px 15px;background:#ffffff0f;border:1px solid #fff3;border-radius:24px;color:var(--ink);font-size:15px;font-weight:600;min-height:44px}
+#lab button:first-child{background:var(--mint);color:#051710}
+#lab button:hover{border-color:var(--mint)}
+#lab button:disabled{background:#ffffff0d;color:var(--dim)}
+#lab p{font-size:16px;margin:18px 0 0;color:#dbe4e6}
+#lab .stamp{margin:17px 0 0;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 20px}
+#lab time{color:white;font-variant-numeric:tabular-nums}
+article figure{text-align:center;margin-inline:0}article figcaption{font-size:14px}
+@media(max-width:365px){#lab .stat{font-size:23px}#lab .metric{font-size:13px}}
+</style></head>
+<body>
+<header class="wrap"><a href="./" class="brand"><img src="icon.png" width="40" height="40" alt="">AI Usage</a>
+<nav aria-label="Main"><a href="./#widgets">Widgets</a><a class="outline" href="./#calculator">Reset tool</a></nav></header>
+<main class="wrap"><article>
+<div class="eyebrow">WidgetKit · December 12, 2026</div>
+<h1>Why did my timer move but my usage <em>stay the same?</em></h1>
+<p>Your iPhone can count down to a known reset time all by itself. To show a new percentage, it needs another reading from your provider. That’s why a ticking clock can sit beside a number that’s a few minutes old.</p>
+<section id="lab" hidden aria-labelledby="lesson">
+<h2 id="lesson">Try a sample sync</h2>
+<div class="readouts">
+<div><div class="stat" id="quota">74% left</div><div class="metric">Weekly allowance</div></div>
+<div><div class="stat" id="timer">1h 16m</div><div class="metric">Until reset</div></div>
+</div>
+<div class="stamp"><span>Now <time id="clock">4:00 PM</time></span><span>Report <time id="report">4:00 PM</time></span></div>
+<div class="buttons"><button id="advance">Skip 1 minute</button><button id="sync">Sync now</button><button id="start">Start over</button></div>
+<p role="status" id="status">This example uses sample data. Skip a minute, then check for a new report.</p>
+</section>
+<noscript><p>At 4 PM the report shows 74% left. At 4:01 the timer has moved a minute. A sync still returns 74% until a new report is available.</p></noscript>
+<h2>What Sync now checks</h2>
+<p>In the AI Usage development build, tap the circular arrow on a connected dark glass Home Screen widget. On the Lock Screen or a text-only widget, tap through to the app and select <strong>Sync now</strong>.</p>
+<figure><img src="sync-control.png" width="372" height="104" alt="The Sync now button beside the time of the latest reading."><figcaption>SwiftUI preview of the control with a sample reading.</figcaption></figure>
+<p>The button checks connected sources. For Mac data, it reads the latest report available on your phone. <strong>Checked</strong> means the check finished. Compare the timestamp to see whether there’s a newer report.</p>
+<p>The Mac companion normally publishes every five minutes while awake. Delivery takes time. The open app looks for a changed file every ten seconds. If the report is over 15 minutes old, check your Mac and iCloud Drive, then try again.</p>
+<h2>How we handle it in WidgetKit</h2>
+<ol>
+<li><strong>Start with a deadline.</strong> For a reset less than a day away, a Home Screen countdown can use <code>Text(timerInterval:)</code>. iOS draws the changing time. <a href="https://developer.apple.com/documentation/widgetkit/displaying-dynamic-dates">Apple’s dynamic dates guide</a></li>
+<li><strong>Save the report time.</strong> Reading the same file twice preserves the timestamp. A slow, older file cannot overwrite a newer reading from the same source. After a reset, a timeline entry clears the old limit until the next measurement arrives.</li>
+<li><strong>Finish the work before returning.</strong> An interactive button runs an app intent. We wait for it to check the sources so WidgetKit can use the result when it reloads the timeline. <a href="https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities">Apple’s interactive widget guide</a></li>
+</ol>
+<p>iOS <a href="https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date">budgets background refreshes</a>. A fixed five-second update schedule isn’t available for a standard widget. If you’re about to start a big job, <a href="codex-limits.html">check the provider’s dashboard</a> for the latest limits.</p>
+<p><a href="./#calculator">Calculate your own reset</a> or <a href="https://github.com/Ben-roadtoglory/ai-usage-preview/issues/1">vote on which limit the widget should show first</a>.</p>
+</article></main>
+<footer class="wrap"><span>AI Usage is independent of the providers shown.</span><nav aria-label="More information"><a href="./">Preview</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></footer>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  let minute = 0, report = 0;
+  const sampleTime = t => '4:' + String(t).padStart(2,'0') + ' PM';
+  function render(message) {
+    el('clock').textContent = sampleTime(minute);
+    el('report').textContent = sampleTime(report);
+    el('timer').textContent = '1h ' + (16-minute) + 'm';
+    el('quota').textContent = [74,68,61][report/5] + '% left';
+    el('advance').disabled = minute === 10;
+    el('status').textContent = message;
+  }
+  el('advance').onclick = () => {
+    minute = Math.min(10,minute+1);
+    render(minute >= report+5 ? 'A newer sample report is ready. Tap Sync now to read it.' :
+      'The timer moved. The next report is due at '+sampleTime(report+5)+'.');
+  };
+  el('sync').onclick = () => {
+    const next = 5*Math.floor(minute/5);
+    const changed = next > report;
+    report = next;
+    render(changed ? 'New report from '+sampleTime(report)+'. Your example allowance has changed.' :
+      'Checked. The latest report is still from '+sampleTime(report)+'.');
+  };
+  el('start').onclick = () => {
+    minute = report = 0;
+    render('Sample reset. Skip a minute, then check for a new report.');
+  };
+  el('lab').hidden = false;
+})();
+</script></body></html>
