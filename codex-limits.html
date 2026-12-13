@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#091011">
+<title>How to check Codex usage limits and reset times | AI Usage</title>
+<meta name="description" content="Find your Codex limits in Settings or with /status, turn percentage used into percentage remaining and calculate the time until your next reset.">
+<link rel="canonical" href="https://ben-roadtoglory.github.io/ai-usage-preview/codex-limits.html">
+<meta property="og:title" content="How much Codex usage do I have left?">
+<meta property="og:description" content="Find your allowance, check the right window and count down to the next reset.">
+<meta property="og:image" content="https://ben-roadtoglory.github.io/ai-usage-preview/social.jpg">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ben-roadtoglory.github.io/ai-usage-preview/codex-limits.html">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="wrap"><a href="./" class="brand"><img src="icon.png" width="40" height="40" alt="">AI Usage</a>
+<nav aria-label="Main"><a href="./#widgets">Widgets</a><a class="outline" href="./#calculator">Reset tool</a></nav></header>
+<main class="wrap"><article>
+<div class="eyebrow">Codex guide · December 12, 2026</div>
+<h1>How much Codex usage do I have <em>left?</em></h1>
+<p>Open the usage dashboard in Codex settings. If you’re already in a Codex terminal session, type <code>/status</code>. Look for the allowance, how much remains and when it resets. The exact limits depend on your account. <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">OpenAI’s Codex plan guide</a> explains where to check.</p>
+<h2>1. Match the right window</h2>
+<p>If you see both a short session and a weekly allowance, read the two lines separately. Say you have 74% left for the week but your shorter window has run out. Check the shorter window’s reset time first. Your weekly allowance can still limit you after that.</p>
+<h2>2. Check whether the number says “used” or “left”</h2>
+<p>To convert a percentage used into a percentage remaining, subtract it from 100. If you’ve used 26%, you have <strong>74% left</strong>. If the dashboard already says “left,” use the number as written. A fresh allowance showing 0% used means 100% left for that window.</p>
+<figure style="margin:0"><img src="medium.png" width="540" height="253" alt="A preview widget with 100% left for one provider and 74% left for another.">
+<figcaption>Sample data in the AI Usage iPhone preview.</figcaption></figure>
+<h2>3. Turn the reset into a countdown</h2>
+<p>Choose the local date and time shown for the window you care about. Forty hours is one day and sixteen hours. The calculator below shows the exact days, hours and minutes for your reset. It runs in your browser without an account.</p>
+<a class="primary" href="./#calculator">Calculate my reset →</a>
+<h2>Why might my number stay the same?</h2>
+<p>A countdown can reach zero before a provider publishes a new reading. Check the dashboard again after the reset. Token totals measure activity, and API charges measure spending. Neither number directly gives you the percentage left on a personal subscription.</p>
+<p>On an iPhone, <a href="https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date">iOS schedules widget refreshes</a>. A displayed timer can tick between those refreshes. To check the source in the AI Usage development build, open the widget, tap <strong>Sync now</strong> and compare the reading time with your Mac’s latest report.</p>
+<h2>Which limit would you put on your Lock Screen?</h2>
+<p>AI Usage is an independent iPhone app in development. <a href="./?layout=rectangular#widgets">Try the Lock Screen preview</a> or <a href="https://github.com/Ben-roadtoglory/ai-usage-preview/issues/1">vote for the limit you want to see</a>. The gallery uses sample data. Keep personal account information private.</p>
+</article></main>
+<footer class="wrap"><span>AI Usage is independent of the providers shown.</span><nav aria-label="More information"><a href="./">Preview</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></footer>
+</body></html>

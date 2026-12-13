@@ -1,36 +1,94 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Usage — iPhone widget preview</title>
-<meta name="description" content="Preview six iPhone widgets for AI allowances, activity and reset times. Pick a Home Screen or Lock Screen layout.">
-<meta property="og:title" content="How much AI usage do you have left?"><meta property="og:description" content="Explore six iPhone widget layouts for usage and reset times."><meta property="og:image" content="https://ben-roadtoglory.github.io/ai-usage-preview/medium.png">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091011">
+<title>AI Usage for iPhone | Codex and Claude usage widgets</title>
+<meta name="description" content="Preview six iPhone widgets for Codex, Claude and other AI tools. Check the percentage left and calculate your reset countdown for free in your browser.">
+<link rel="canonical" href="https://ben-roadtoglory.github.io/ai-usage-preview/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ben-roadtoglory.github.io/ai-usage-preview/">
+<meta property="og:title" content="AI Usage for iPhone · How much is left?">
+<meta property="og:description" content="Try six widget layouts and a free reset calculator for your next AI session.">
+<meta property="og:image" content="https://ben-roadtoglory.github.io/ai-usage-preview/social.jpg">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Two sample AI allowances in a dark iPhone widget">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="icon.png">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#07090e;color:#f6f8fc;font:17px/1.55 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:0 5%}nav,nav div,.actions{display:flex;align-items:center;gap:14px}nav{justify-content:space-between;padding:25px 0;font-weight:650;letter-spacing:-.03em}nav img{width:42px;border-radius:11px}a{color:#b6d7ff;text-decoration:none}a:hover{text-decoration:underline}nav a{font-size:14px}.hero{display:grid;grid-template-columns:1fr 1.12fr;gap:5%;align-items:center;padding:6vh 0 9vh}h1{font-size:clamp(46px,5.5vw,76px);letter-spacing:-.065em;line-height:1.01;margin:20px 0 24px}p{color:#bac1cf;max-width:43ch}.eyebrow{font-size:14px;font-weight:600;color:#9bbffa}.actions{margin-top:32px;flex-wrap:wrap;font-size:15px;font-weight:600}.primary{border-radius:50px;padding:13px 21px;color:#081326;background:#d9eaff}figure{margin:0;background:radial-gradient(ellipse at 80% 15%,#506b93,transparent 57%),radial-gradient(ellipse at 15% 85%,#283d66,transparent 65%),#131827;border:1px solid #ffffff26;border-radius:36px;overflow:hidden;text-align:center;padding:22px 12px 18px}.stage{height:clamp(300px,37vw,423px);display:grid;place-items:center}.stage img{max-width:94%;max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 28px #0005)}.choices{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}button{cursor:pointer;border-radius:24px;background:#09111f66;border:1px solid #ffffff24;padding:8px 13px;color:white;font:inherit;font-size:13px}button[aria-pressed=true]{background:white;color:#101520}figcaption{font-size:13px;color:#d0daeb;margin:14px 0 0}section{border-top:1px solid #ffffff20;display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:34px 0 44px}h2{font-size:20px;letter-spacing:-.03em;margin:0}section p,footer{font-size:15px}footer{color:#9aa5b8;padding-bottom:35px}button:focus-visible,a:focus-visible{outline:3px solid #74bfff;outline-offset:3px}@media(max-width:800px){.hero,section{grid-template-columns:1fr;gap:28px}.hero{padding:20px 0 38px}h1{font-size:clamp(44px,10vw,64px)}.stage{height:310px}.stage img{max-height:290px}section p{margin-bottom:0}nav{padding:20px 0}.actions{margin-top:20px}}
-</style></head>
-<body><main><nav><div><img src="icon.png" alt="">AI Usage</div><a href="https://github.com/Ben-roadtoglory/ai-usage-preview">View on GitHub ↗</a></nav>
-<div class="hero"><div><span class="eyebrow">iPhone · In development</span><h1>How much AI usage is left?</h1>
-<p>Check your remaining allowance and see when it resets, right on your Home Screen or Lock Screen.</p>
-<div class="actions"><a class="primary" href="https://github.com/Ben-roadtoglory/ai-usage-preview#ai-usage-for-iphone">Follow the launch</a><a href="https://github.com/Ben-roadtoglory/ai-usage-preview/issues/new">Suggest a feature ↗</a></div>
+<link rel="stylesheet" href="style.css">
+<script defer src="preview.js"></script>
+</head>
+<body>
+<header class="wrap">
+<a href="./" class="brand"><img src="icon.png" width="40" height="40" alt="">AI Usage</a>
+<nav aria-label="Main"><a href="#calculator">Reset tool</a><a class="guide-link" href="codex-limits.html">Codex guide</a><a href="https://github.com/Ben-roadtoglory/ai-usage-preview" class="outline">GitHub ↗</a></nav>
+</header>
+<main class="wrap">
+<section class="hero">
+<div class="intro">
+<div class="eyebrow"><span class="dot"></span> iPhone widgets in development</div>
+<h1>How much<br>AI usage is <em>left?</em></h1>
+<p>Check your allowance and see when it resets. Compare Codex and Claude side by side or pick just one for your Lock Screen.</p>
+<div class="actions"><a class="primary" href="#calculator">Calculate my reset <span aria-hidden="true">↓</span></a><a href="#follow">Follow the launch</a></div>
 </div>
-<figure><div class="stage"><img id="preview" src="medium.png" width="425" alt="Medium Home Screen widget showing two sample allowances"></div><div class="choices" role="group" aria-label="Choose a widget size"></div><figcaption aria-live="polite">Home Screen · Medium · Sample data</figcaption></figure></div>
-<section><div><h2>Pick your providers</h2><p>Track one service or fit six on a small widget. Choose a different set for your Lock Screen.</p></div><div><h2>Plan your next session</h2><p>Read the reset time in days and hours. See token totals, peak days and streaks when available.</p></div><div><h2>Choose how to sync</h2><p>Personal Codex sync uses a Mac and iCloud Drive. You can also use supported API reports, compatible feeds or manual readings.</p></div></section>
-<footer>Planned as a free download for iOS 17 and later. Updates depend on your source and iOS. AI Usage is independent of the providers shown.</footer></main>
-<script>
-const image=document.querySelector('#preview');
-const options=document.querySelector('.choices');
-const sizes=[['Small',220],['Medium',425],['Large',316],['Inline',270],['Circular',104],['Rectangular',248]];
-sizes.forEach(([name,width],index)=>{
- const button=document.createElement('button');
- button.textContent=name;
- button.setAttribute('aria-pressed',String(index===1));
- button.onclick=()=>{
-  for(const item of options.children)item.setAttribute('aria-pressed',String(item===button));
-  const screen=index<3?'Home Screen':'Lock Screen';
-  image.src=name.toLowerCase()+'.png';
-  image.width=width;
-  image.alt=name+' '+screen+' usage preview';
-  document.querySelector('figcaption').textContent=screen+' · '+name+' · Sample data';
- };
- options.append(button);
-});
-</script></body></html>
+<figure class="preview" id="widgets">
+<div class="toolbar">
+<div class="seg" role="group" aria-label="Widget placement"><button id="home" aria-pressed="true">Home Screen</button><button id="lock" aria-pressed="false">Lock Screen</button></div>
+<button id="share" class="share" title="Share this layout" aria-label="Share this layout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-4 4 4-4 4 4M8 9H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"/></svg></button>
+</div>
+<div class="stage"><img src="medium.png" id="preview" alt="Home Screen comparison of two sample allowances" width="470" fetchpriority="high"></div>
+<div class="seg sizes" role="group" aria-label="Widget size"><button aria-pressed="false">Small</button><button aria-pressed="true">Medium</button><button aria-pressed="false">Large</button></div>
+<figcaption aria-live="polite" id="caption">Home Screen · Medium · Sample readings</figcaption>
+<p role="status" id="shared"></p>
+<noscript><a href="small.png">Small</a> · <a href="large.png">Large</a> · <a href="inline.png">Inline</a> · <a href="circular.png">Circular</a> · <a href="rectangular.png">Rectangular</a></noscript>
+</figure>
+</section>
+<section id="calculator" class="split">
+<div>
+<div class="eyebrow">Free reset calculator</div>
+<h2>Plan your next session.</h2>
+<p>Enter the percentage used and the reset time from your provider. The result stays in this tab. You can try the example without signing in.</p>
+<a class="textlink" href="codex-limits.html">Where do I find my Codex limits? ↗</a>
+</div>
+<div class="tool">
+<div class="row"><label for="used">Percentage used</label><div class="percent"><input id="used" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="26" required aria-describedby="bad">%</div></div>
+<input id="slider" type="range" min="0" max="100" step="0.1" value="26" aria-label="Adjust percentage used">
+<div class="row time"><label for="reset">Local reset time</label><input type="datetime-local" id="reset" required aria-describedby="bad"></div>
+<div class="sample"><span id="mode">Sample values</span><button id="example">Restore example</button></div>
+<div class="reading" id="result">
+<strong id="left">74% left</strong>
+<div class="meter"><span id="fill"></span></div>
+<div id="remaining">Resets in 1 day 16 hours</div>
+</div>
+<p id="bad" class="error" role="alert"></p>
+<noscript>Enable JavaScript to calculate a reset.</noscript>
+</div>
+</section>
+<section id="follow" class="split">
+<div><div class="eyebrow">Building in public</div><h2>What should show up first?</h2><p>A weekly allowance, a shorter session limit, or both? Tell us what you’d want to see before starting a task.</p>
+<div class="actions"><a class="primary" href="https://github.com/Ben-roadtoglory/ai-usage-preview/issues/1">Vote on GitHub ↗</a><button type="button" id="tour">▷ Watch demo · 16s</button></div></div>
+<div class="follow"><h3>Get the launch update</h3>
+<p>AI Usage is planned as a free app for iOS 17 and later. It’s still in development.</p>
+<p>On GitHub, select <b>Watch → Custom → Releases</b> and apply your selection. You can also follow the <a href="https://github.com/Ben-roadtoglory/ai-usage-preview/releases.atom">release feed</a>.</p>
+<a class="textlink" href="https://github.com/Ben-roadtoglory/ai-usage-preview">Open the preview repository ↗</a>
+</div>
+</section>
+<section class="questions"><h2>How it works</h2>
+<details><summary>Can I choose which providers appear?</summary><p>Yes. The previewed app lets you pick ChatGPT, Claude, Grok, Gemini, GitHub Copilot, Perplexity or your own label. Choose a separate set for the Lock Screen. The data available depends on what your source reports.</p></details>
+<details><summary>Where do the numbers come from?</summary><p>Personal Codex readings use an optional Mac companion and iCloud Drive. The app also supports selected organization reports, compatible feeds and manual readings. An API bill and a subscription allowance measure different things.</p></details>
+<details><summary>How fast does the widget update?</summary><p>The app checks a linked folder every 10 seconds while open. The Mac publishes at five-minute intervals while awake. Tap the circular arrow on a connected dark glass widget or use Sync now in the app to check for a newer reading. iOS controls background scheduling, and your provider may update later.</p></details>
+<details><summary>Can I download the iPhone app?</summary><p>The widget gallery and calculator are available now. The app has no public download yet. Follow the <a href="#follow">launch update</a> for availability.</p></details>
+</section>
+</main>
+<dialog id="cinema" aria-label="AI Usage widget demo">
+<form method="dialog"><button aria-label="Close video" autofocus>Close ×</button></form>
+<video controls playsinline preload="none" width="360" height="640" aria-label="Six providers on the Home Screen, a compact Lock Screen and the refresh button. Sample readings with instrumental audio.">
+<source src="demo.mp4" type="video/mp4">
+<track kind="captions" src="demo.vtt" srclang="en" label="English">
+<a href="demo.mp4">Open the widget demo</a>
+</video>
+</dialog>
+<footer class="wrap"><span>AI Usage is independent of the providers shown.</span><nav aria-label="More information"><a href="codex-limits.html">Guide</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></footer>
+</body></html>

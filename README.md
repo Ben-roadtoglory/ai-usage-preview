@@ -1,21 +1,31 @@
 # AI Usage for iPhone
 
-How much AI usage do you have left, and when does it reset? See both at a glance on your Home Screen or Lock Screen.
+Check how much AI usage you have left and see when your allowance resets. Choose a different set of providers for your Home Screen and Lock Screen.
 
-<img src="medium.png" width="490" alt="Example Home Screen widget comparing ChatGPT and Claude allowances and reset times">
+[**Try the six layouts**](https://ben-roadtoglory.github.io/ai-usage-preview/#widgets) · [**Calculate your reset**](https://ben-roadtoglory.github.io/ai-usage-preview/#calculator) · [**Vote on the next feature**](https://github.com/Ben-roadtoglory/ai-usage-preview/issues/1)
 
-**In development for iOS 17 and later.** All widgets are planned to be free. Watch this repository and choose **Custom → Releases** for the launch announcement.
+[![Sample dark glass widget showing Codex and Claude allowances, reset times and activity](medium.png)](https://ben-roadtoglory.github.io/ai-usage-preview/?layout=medium#widgets)
 
-[Explore the six widget layouts](https://ben-roadtoglory.github.io/ai-usage-preview/) · [Suggest a feature](https://github.com/Ben-roadtoglory/ai-usage-preview/issues/new)
+**The iPhone app is in development for iOS 17 and later.** All widget layouts are planned to be free. The browser calculator works today without signing in. [Watch the 16-second demo](https://ben-roadtoglory.github.io/ai-usage-preview/demo.mp4).
 
-## Help choose the next feature
+## Get the launch update
 
-Would you check a weekly allowance, a shorter session limit or both? Tell us which provider you use and where you want to see it. Suggestions are public. Keep account details, keys and private screenshots out of your post.
+Select **Watch → Custom → Releases** at the top of this repository, then apply your selection. You can also subscribe to the [release feed](https://github.com/Ben-roadtoglory/ai-usage-preview/releases.atom). There’s no public app download yet.
 
-## How it works
+## Choose a layout
 
-- Choose one provider or combine several. Give the Lock Screen its own selection.
-- See the percentage remaining, reset countdown, peak day and streak when your source supplies them.
-- Personal Codex sync uses an optional Mac companion and iCloud Drive. Supported API reports, manual readings and compatible feeds offer other ways to track activity.
+| Home Screen | Lock Screen |
+| --- | --- |
+| [Small](https://ben-roadtoglory.github.io/ai-usage-preview/?layout=small#widgets) fits up to six providers. | [Inline](https://ben-roadtoglory.github.io/ai-usage-preview/?layout=inline#widgets) sits beside the date. |
+| [Medium](https://ben-roadtoglory.github.io/ai-usage-preview/?layout=medium#widgets) compares stats and allowances. | [Circular](https://ben-roadtoglory.github.io/ai-usage-preview/?layout=circular#widgets) shows one gauge. |
+| [Large](https://ben-roadtoglory.github.io/ai-usage-preview/?layout=large#widgets) shows up to six cards per page. | [Rectangular](https://ben-roadtoglory.github.io/ai-usage-preview/?layout=rectangular#widgets) adds a countdown and activity. |
 
-The images use sample data. Availability and update timing depend on your source and iOS. AI Usage is an independent project. This repository contains the public preview. The iPhone app is still in development.
+## Read your own numbers
+
+A provider showing 26% used has 74% left. [Find your Codex usage and reset time](https://ben-roadtoglory.github.io/ai-usage-preview/codex-limits.html), then try the calculator. The numbers you enter stay in the browser tab.
+
+The iPhone preview supports ChatGPT, Claude, Grok, Gemini, GitHub Copilot, Perplexity and custom labels. Available readings depend on the source. Personal Codex sync uses an optional Mac companion and iCloud Drive. Supported organization reports, compatible feeds and manual readings offer other options. iOS controls background widget updates.
+
+Images use sample data. AI Usage is independent of the providers shown. This repository contains the public preview. Please keep personal usage reports, keys and screenshots out of public issues.
+
+[Support](https://ben-roadtoglory.github.io/ai-usage-preview/support.html) · [Privacy](https://ben-roadtoglory.github.io/ai-usage-preview/privacy.html)
