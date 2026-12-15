@@ -17,8 +17,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=9bebf4f">
-<script defer src="preview.js?v=9bebf4f"></script>
+<link rel="stylesheet" href="style.css?v=733c44fa6ac7">
+<script defer src="preview.js?v=2f0cdf1861e4"></script>
 </head>
 <body>
 <header class="wrap">
@@ -50,6 +50,28 @@
 <div class="eyebrow">Free reset calculator</div>
 <h2>Plan your next session.</h2>
 <p>Check one limit or compare your weekly and session limits. Enter the percentages used and the local reset times from your provider. Your numbers stay in this tab.</p>
+<div class="presets">
+<label for="situation">Try a sample</label>
+<div class="sample-pick">
+<select id="situation" aria-describedby="sample-info">
+<option value="intro">A single weekly limit</option>
+<option value="both">My session is empty</option>
+<option value="weeks">My week is empty</option>
+<option value="split">Which resets first?</option>
+<option value="tie">Same reset, different limits</option>
+<option value="zeros">Both limits are at zero</option>
+<option value="partial">Only one reading expired</option>
+<option value="round">Less than 1% left</option>
+<option value="source">Used vs. remaining</option>
+<option value="expired">The reset time passed</option>
+<option value="near">Almost full</option>
+</select>
+<button type="button" id="copy-case" title="Copy a link to this sample" aria-label="Copy sample link">
+<svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.85"><path d="M9.5 14.5l5-5M8.6 9.3L6.2 11.7a4.3 4.3 0 0 0 6.1 6.1l2.4-2.4M15.4 14.7l2.4-2.4a4.3 4.3 0 1 0-6.1-6.1L9.3 8.6"/></svg>
+</button>
+</div>
+<div id="sample-info" role="status">Links only share sample values.</div>
+</div>
 <a class="textlink" href="codex-limits.html">Where do I find my Codex limits? ↗</a>
 </div>
 <div class="tool" id="window-tool">

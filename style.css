@@ -155,3 +155,18 @@ article h2{font-size:27px}
 .sizes button{padding:0 12px}
 .primary{padding:12px 14px;gap:6px}
 }
+
+#calculator>div:first-child{min-width:0}
+.presets{max-width:25rem;margin:1.5rem 0 1.15rem}
+.presets label{font-size:.91rem;font-weight:600}
+.sample-pick{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:9px;margin:.45rem 0}
+.sample-pick select,.sample-pick button{box-sizing:border-box;border:1px solid #ccfded32;border-radius:13px;background-color:#132024;color:var(--ink);height:48px;font:inherit;letter-spacing:inherit;width:100%;min-width:0;cursor:pointer}
+.sample-pick select{padding-inline:12px;font-size:16px;text-overflow:ellipsis}
+.sample-pick button{display:grid;place-items:center;color:var(--mint)}
+.sample-pick button:hover,.sample-pick select:hover{border-color:#acffda77}
+#sample-info{font-size:14px;line-height:1.45;color:var(--dim);min-height:1.45em;overflow-wrap:anywhere}
+@media(max-width:790px){
+.presets{margin:18px 0 14px}
+#window-tool{scroll-margin-top:14px}
+}
+@media(max-width:370px){.sample-pick select{padding-inline:6px;font-size:15px}}

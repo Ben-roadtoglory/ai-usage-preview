@@ -30,10 +30,74 @@ function insightFor(a,b){
   if (a.ms===b.ms) return 'These limits reset together. Each percentage belongs to its own window.';
   return 'The '+(a.ms<b.ms?'weekly':'session')+' limit resets first. Both windows have room, but the percentages don’t tell you how many requests will fit.';
 }
+// Only these public examples can be linked. Each pair is percent used and minutes to reset.
+const LIMIT_EXAMPLES = Object.freeze({
+  "intro": [
+    26,
+    2400
+  ],
+  "both": [
+    26,
+    2400,
+    100,
+    28
+  ],
+  "weeks": [
+    100,
+    2400,
+    16,
+    28
+  ],
+  "split": [
+    64,
+    90,
+    88,
+    25
+  ],
+  "tie": [
+    33,
+    45,
+    88,
+    45
+  ],
+  "zeros": [
+    100,
+    365,
+    100,
+    14
+  ],
+  "partial": [
+    42,
+    120,
+    77,
+    -1
+  ],
+  "round": [
+    99.6,
+    16
+  ],
+  "source": [
+    81,
+    3060
+  ],
+  "expired": [
+    26,
+    -1
+  ],
+  "near": [
+    0.4,
+    180
+  ]
+});
+
 function setupCalculator() {
   const el=id=>document.getElementById(id);
-  const dual=new URLSearchParams(location.search).get('windows')==='both';
-  let compare=dual;
+  const params=new URLSearchParams(location.search);
+  const requested=params.get('example');
+  const chosen=Object.hasOwn(LIMIT_EXAMPLES,requested)?requested:(params.get('windows')==='both'?'both':'intro');
+  const picker=el('situation');
+  picker.value=chosen;
+  let compare=LIMIT_EXAMPLES[chosen].length===4;
   const suffixes=['','2'];
   function showReading(s,now){
     const percent=el('used'+s), reset=el('reset'+s);
@@ -75,15 +139,42 @@ function setupCalculator() {
     el('slider').setAttribute('aria-label',compare?'Adjust weekly percentage used':'Adjust percentage used');
     update();
   }
+  const originalHelp=el('sample-info').textContent;
+  let copyTimer=0;
   function example(){
+    const values=LIMIT_EXAMPLES[picker.value];
+    const [used,minutes,other=100,delay=28]=values;
     const now=Date.now();
     el('mode').textContent='Sample values';
-    el('used').value=el('slider').value='26';
-    el('reset').value=localMinute(new Date(now+40*3600000));
-    el('used2').value=el('slider2').value='100';
-    el('reset2').value=localMinute(new Date(now+28*60000));
-    mode(compare);
+    el('used').value=el('slider').value=String(used);
+    el('reset').value=localMinute(new Date(now+minutes*60000));
+    el('used2').value=el('slider2').value=String(other);
+    el('reset2').value=localMinute(new Date(now+delay*60000));
+    el('sample-info').textContent=originalHelp;
+    mode(values.length===4);
   }
+  picker.addEventListener('change',()=>{
+    example();
+    if (window.matchMedia('(max-width:790px)').matches){
+      el('window-tool').scrollIntoView({block:'start',behavior:'instant'});
+    }
+  });
+  el('copy-case').addEventListener('click',async()=>{
+    const key=picker.value;
+    if (!Object.hasOwn(LIMIT_EXAMPLES,key)) return;
+    const link=new URL('./',location.href);
+    link.searchParams.set('example',key);
+    link.hash='calculator';
+    clearTimeout(copyTimer);
+    try{
+      await navigator.clipboard.writeText(link.href);
+      if(picker.value!==key)return;
+      el('sample-info').textContent='Sample link copied. Your entries stay private.';
+      copyTimer=setTimeout(()=>{el('sample-info').textContent=originalHelp},4200);
+    }catch{
+      if(picker.value===key)el('sample-info').textContent=link.href;
+    }
+  });
   for(const s of suffixes) {
     const percent=el('used'+s),slider=el('slider'+s),reset=el('reset'+s);
     for (const field of [percent,slider,reset]) field.addEventListener('input',()=>{
