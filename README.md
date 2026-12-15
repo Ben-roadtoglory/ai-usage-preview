@@ -8,6 +8,12 @@ Check how much AI usage you have left and see when your allowance resets. Choose
 
 **The iPhone app is in development for iOS 17 and later.** All widget layouts are planned to be free. The browser calculator works today without signing in. [Watch the 16-second demo](https://ben-roadtoglory.github.io/ai-usage-preview/demo.mp4).
 
+## Plan a work block
+
+[Try a 25-minute sprint](https://ben-roadtoglory.github.io/ai-usage-preview/?example=sprint#calculator) or [see two resets inside an hour](https://ben-roadtoglory.github.io/ai-usage-preview/?example=review#calculator). Switch between 25 minutes, one hour, two hours and four hours. Each dot marks a reset within that block. An arrow marks a later reset. Check your provider for the updated balance after each reset.
+
+The times are local. Your entries stay in the current tab. A copied link contains the selected example only.
+
 ## Get the launch update
 
 Select **Watch → Custom → Releases** at the top of this repository, then apply your selection. You can also subscribe to the [release feed](https://github.com/Ben-roadtoglory/ai-usage-preview/releases.atom). There’s no public app download yet.

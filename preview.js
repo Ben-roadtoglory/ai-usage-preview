@@ -87,8 +87,71 @@ const LIMIT_EXAMPLES = Object.freeze({
   "near": [
     0.4,
     180
-  ]
+  ],
+  "sprint": [86,25,65,40],
+  "review": [100,42,100,12],
+  "past": [42,-8,29,-3]
 });
+
+// Work in whole displayed minutes. Never predict a future balance or a request count.
+function blockPlan(weekly,session,compare,span) {
+  if (![25,60,120,240].includes(span)) return null;
+  const values=compare?[weekly,session]:[weekly];
+  const rows=values.map((r,i)=>{
+    const label=compare?(i?'Session':'Weekly'):'Limit';
+    if(!r || !Number.isFinite(r.ms))return {label,phase:'missing'};
+    if(r.ms<=0)return {label,phase:'past'};
+    const minute=Math.ceil(r.ms/60000);
+    const phase=minute>span?'later':minute===span?'end':'inside';
+    return {label,minute,phase};
+  });
+  const resets=rows.filter(r=>r.phase==='inside'||r.phase==='end').sort((a,b)=>a.minute-b.minute);
+  const stale=rows.filter(r=>r.phase==='past');
+  let note;
+  if(rows.some(r=>r.phase==='missing')) note='Complete the highlighted fields to compare reset times.';
+  else if(stale.length) {
+    const which=stale.length===2?'both readings':compare?'the '+stale[0].label.toLowerCase()+' reading':'your reading';
+    note='Check '+which+' again. A past reset time leaves the current balance unknown.';
+  } else if(!resets.length) note='No reset in this block. Your balance can still change as you work.';
+  else if(resets.length===2) {
+    const [first,last]=resets;
+    note=first.minute===last.minute
+      ? 'Both limits reset together. Check both balances when the time comes.'
+      : 'Check the '+first.label.toLowerCase()+' balance first, then the '+last.label.toLowerCase()+' balance after its own reset.';
+  } else if(!compare) note='Check your new balance at the reset. This view only compares times.';
+  else {
+    const next=resets[0].label.toLowerCase();
+    const other=next==='weekly'?'session':'weekly';
+    note='Recheck the '+next+' balance at its reset. The '+other+' window continues.';
+  }
+  return {rows,note};
+}
+
+function drawBlock(weekly,session,compare,span,now) {
+  const plan=blockPlan(weekly,session,compare,span);
+  const el=id=>document.getElementById(id);
+  const start=new Date(now);
+  const timeLabel=(stamp)=>{
+    const d=new Date(stamp);
+    const rollover=d.toDateString()===start.toDateString()?'':' tomorrow';
+    const zone=d.getTimezoneOffset()===start.getTimezoneOffset()?{}:{timeZoneName:'short'};
+    return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',...zone})+rollover;
+  };
+  el('from-time').textContent='Now · '+timeLabel(now);
+  el('to-time').textContent=timeLabel(now+span*60000);
+  el('block-second').hidden=!compare;
+  plan.rows.forEach(({label,minute,phase},i)=>{
+    const lane=el(i?'block-second':'block-first');
+    lane.dataset.phase=phase;
+    lane.querySelector('b').textContent=label;
+    const marker=lane.querySelector('i');
+    marker.style.setProperty('--place',(minute?Math.min(100,100*minute/span):0)+'%');
+    lane.querySelector('span').textContent=phase==='missing'?'Check entries':phase==='past'?'Time passed':
+      phase==='later'?'After this block':phase==='end'?'Resets at the end':'Resets at '+timeLabel(now+minute*60000);
+  });
+  if(el('block-advice').textContent!==plan.note)el('block-advice').textContent=plan.note;
+  el('block').hidden=false;
+}
 
 function setupCalculator() {
   const el=id=>document.getElementById(id);
@@ -99,12 +162,27 @@ function setupCalculator() {
   picker.value=chosen;
   let compare=LIMIT_EXAMPLES[chosen].length===4;
   const suffixes=['','2'];
+  // A displayed local minute can occur twice on a fall-back night. For a sample
+  // keep its actual instant. An ambiguous manual entry needs a fresh check.
+  const exampleTimes=new Map();
+  function fillClock(s,stamp){
+    const clock=new Date(stamp-Math.floor(stamp%60000));
+    el('reset'+s).value=localMinute(clock);
+    exampleTimes.set(s,clock);
+  }
   function showReading(s,now){
     const percent=el('used'+s), reset=el('reset'+s);
-    const d=new Date(reset.value);
+    const saved=exampleTimes.get(s);
+    const d=saved && localMinute(saved)===reset.value?saved:new Date(reset.value);
     let error='';
     if (!percent.validity.valid || !Number.isFinite(percent.valueAsNumber)) error='Enter a percentage from 0 to 100, with up to one decimal place.';
     else if (!reset.validity.valid || !Number.isFinite(d.getTime()) || localMinute(d)!==reset.value) error='Enter a valid local date and time.';
+    if (!error && d!==saved) {
+      const later=new Date(d.getTime()+4*3600000);
+      const shift=later.getTimezoneOffset()-d.getTimezoneOffset();
+      if (shift>0 && localMinute(new Date(d.getTime()+shift*60000))===reset.value)
+        error='This local time occurs twice when the clocks change. Check your provider after the time change.';
+    }
     const ms=d.getTime()-now;
     const r=error?null:reading(percent.valueAsNumber,ms);
     el('bad'+s).textContent=error;
@@ -120,11 +198,22 @@ function setupCalculator() {
     hint.textContent=hint.hidden?'':'The widget shows '+(tiny?'<1%':'>99%')+'.';
     return {...r,ms};
   }
+  let span=60;
+  const spanButtons=Array.from(el('block').querySelectorAll('[data-span]'));
+  function setSpan(value) {
+    span=value;
+    for(const button of spanButtons) button.setAttribute('aria-pressed',String(+button.dataset.span===span));
+  }
+  for(const button of spanButtons)button.addEventListener('click',()=>{
+    setSpan(+button.dataset.span);
+    update();
+  });
   function update(){
     const now=Date.now();
     const weekly=showReading('',now);
     const session=compare?showReading('2',now):null;
     if (!compare) el('result2').hidden=true;
+    drawBlock(weekly,session,compare,span,now);
     const msg=insightFor(weekly,session);
     el('insight').textContent=msg;el('insight').hidden=!msg;
   }
@@ -147,10 +236,11 @@ function setupCalculator() {
     const now=Date.now();
     el('mode').textContent='Sample values';
     el('used').value=el('slider').value=String(used);
-    el('reset').value=localMinute(new Date(now+minutes*60000));
+    fillClock('',now+minutes*60000);
     el('used2').value=el('slider2').value=String(other);
-    el('reset2').value=localMinute(new Date(now+delay*60000));
+    fillClock('2',now+delay*60000);
     el('sample-info').textContent=originalHelp;
+    setSpan(picker.value==='sprint'?25:60);
     mode(values.length===4);
   }
   picker.addEventListener('change',()=>{
@@ -178,6 +268,7 @@ function setupCalculator() {
   for(const s of suffixes) {
     const percent=el('used'+s),slider=el('slider'+s),reset=el('reset'+s);
     for (const field of [percent,slider,reset]) field.addEventListener('input',()=>{
+      if (field===reset)exampleTimes.delete(s);
       if (field===slider) percent.value=slider.value;
       if (field===percent && percent.validity.valid) slider.value=percent.value;
       el('mode').textContent='Your values';update();
