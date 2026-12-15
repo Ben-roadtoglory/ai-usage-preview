@@ -17,41 +17,87 @@ function localMinute(d) {
   const pad = n => String(n).padStart(2, '0');
   return [String(d.getFullYear()).padStart(4,'0'),pad(d.getMonth()+1),pad(d.getDate())].join('-') + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
 }
+function insightFor(a,b){
+  if (!a || !b) return '';
+  if (a.ms<=0 && b.ms<=0) return 'Both reset times passed. Check both readings again.';
+  if (a.ms<=0 || b.ms<=0) return 'The '+(a.ms<=0?'weekly':'session')+' reading expired. Check the new value with your provider.';
+  if (a.left===0 && b.left===0) return 'Both limits show zero. Each has its own reset time.';
+  if (a.left===0 || b.left===0){
+    const empty=a.left===0?'weekly':'session';
+    const other=a.left===0?'session':'weekly';
+    return 'Your '+empty+' limit shows zero. The '+other+' balance applies to a different window. Check again after the '+empty+' reset.';
+  }
+  if (a.ms===b.ms) return 'These limits reset together. Each percentage belongs to its own window.';
+  return 'The '+(a.ms<b.ms?'weekly':'session')+' limit resets first. Both windows have room, but the percentages don’t tell you how many requests will fit.';
+}
 function setupCalculator() {
-  const el = id => document.getElementById(id);
-  const percent = el('used'), slider = el('slider'), reset = el('reset');
-  function update() {
-    const d = new Date(reset.value);
-    let error = '';
-    if (!percent.validity.valid || !Number.isFinite(percent.valueAsNumber)) error = 'Enter a percentage from 0 to 100, with up to one decimal place.';
-    else if (!reset.validity.valid || !Number.isFinite(d.getTime()) || localMinute(d) !== reset.value) error = 'Enter a valid local date and time.';
-    const remaining = d.getTime() - Date.now();
-    const r = error ? null : reading(percent.valueAsNumber,remaining);
-    el('bad').textContent = error;
-    el('result').hidden = !r;
-    if (!r) return;
-    el('left').textContent = remaining > 0 ? r.left + '% left' : 'Check again';
-    el('fill').style.width = r.left + '%';
-    el('fill').parentNode.hidden = remaining <= 0;
-    el('remaining').textContent = r.detail;
+  const el=id=>document.getElementById(id);
+  const dual=new URLSearchParams(location.search).get('windows')==='both';
+  let compare=dual;
+  const suffixes=['','2'];
+  function showReading(s,now){
+    const percent=el('used'+s), reset=el('reset'+s);
+    const d=new Date(reset.value);
+    let error='';
+    if (!percent.validity.valid || !Number.isFinite(percent.valueAsNumber)) error='Enter a percentage from 0 to 100, with up to one decimal place.';
+    else if (!reset.validity.valid || !Number.isFinite(d.getTime()) || localMinute(d)!==reset.value) error='Enter a valid local date and time.';
+    const ms=d.getTime()-now;
+    const r=error?null:reading(percent.valueAsNumber,ms);
+    el('bad'+s).textContent=error;
+    el('result'+s).hidden=!r;
+    if (!r) return null;
+    el('left'+s).textContent=ms>0?r.left+'% left':'Check again';
+    const bar=el('fill'+s);
+    bar.style.width=r.left+'%';bar.parentNode.hidden=ms<=0;
+    el('remaining'+s).textContent=r.detail;
+    const hint=el('widget-hint'+s);
+    const tiny=r.left>0 && r.left<1, high=r.left>99 && r.left<100;
+    hint.hidden=ms<=0 || (!tiny && !high);
+    hint.textContent=hint.hidden?'':'The widget shows '+(tiny?'<1%':'>99%')+'.';
+    return {...r,ms};
   }
-  function changed(e) {
-    if (e.target === slider) percent.value = slider.value;
-    if (e.target === percent && percent.validity.valid) slider.value = percent.value;
-    el('mode').textContent = 'Your values';
+  function update(){
+    const now=Date.now();
+    const weekly=showReading('',now);
+    const session=compare?showReading('2',now):null;
+    if (!compare) el('result2').hidden=true;
+    const msg=insightFor(weekly,session);
+    el('insight').textContent=msg;el('insight').hidden=!msg;
+  }
+  function mode(both){
+    compare=both;
+    el('two').setAttribute('aria-pressed',String(compare));
+    el('one').setAttribute('aria-pressed',String(!compare));
+    for (const id of ['first-period','weekly-label','second-window']) el(id).hidden=!compare;
+    el('comparison').classList.toggle('duo',compare);
+    document.querySelector('label[for=used]').textContent=compare?'Weekly used':'Percentage used';
+    document.querySelector('label[for=reset]').textContent=compare?'Weekly reset':'Local reset time';
+    el('slider').setAttribute('aria-label',compare?'Adjust weekly percentage used':'Adjust percentage used');
     update();
   }
-  function example() {
-    el('mode').textContent = 'Sample values';
-    percent.value = slider.value = '26';
-    reset.value = localMinute(new Date(Date.now() + 40 * 3600 * 1000));
-    update();
+  function example(){
+    const now=Date.now();
+    el('mode').textContent='Sample values';
+    el('used').value=el('slider').value='26';
+    el('reset').value=localMinute(new Date(now+40*3600000));
+    el('used2').value=el('slider2').value='100';
+    el('reset2').value=localMinute(new Date(now+28*60000));
+    mode(compare);
   }
-  [percent, slider, reset].forEach(control => control.addEventListener('input', changed));
-  el('example').addEventListener('click', example);
+  for(const s of suffixes) {
+    const percent=el('used'+s),slider=el('slider'+s),reset=el('reset'+s);
+    for (const field of [percent,slider,reset]) field.addEventListener('input',()=>{
+      if (field===slider) percent.value=slider.value;
+      if (field===percent && percent.validity.valid) slider.value=percent.value;
+      el('mode').textContent='Your values';update();
+    });
+  }
+  el('example').addEventListener('click',example);
+  el('one').addEventListener('click',()=>mode(false));
+  el('two').addEventListener('click',()=>mode(true));
   example();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
-  setInterval(() => { if (!document.hidden) update(); }, 10000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) update()});
+  setInterval(()=>{if(!document.hidden) update()},10000);
 }
 function setupGallery() {
   const el = id => document.getElementById(id);

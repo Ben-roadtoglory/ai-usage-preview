@@ -49,19 +49,38 @@
 <div>
 <div class="eyebrow">Free reset calculator</div>
 <h2>Plan your next session.</h2>
-<p>Enter the percentage used and the reset time from your provider. The result stays in this tab. You can try the example without signing in.</p>
+<p>Check one limit or compare your weekly and session limits. Enter the percentages used and the local reset times from your provider. Your numbers stay in this tab.</p>
 <a class="textlink" href="codex-limits.html">Where do I find my Codex limits? ↗</a>
 </div>
-<div class="tool">
+<div class="tool" id="window-tool">
+<div class="seg compare" role="group" aria-label="Usage windows">
+<button type="button" id="one" aria-pressed="true">One limit</button>
+<button type="button" id="two" aria-pressed="false">Compare two</button>
+</div>
+<div class="period" id="first-period" hidden>Weekly</div>
 <div class="row"><label for="used">Percentage used</label><div class="percent"><input id="used" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="26" required aria-describedby="bad">%</div></div>
 <input id="slider" type="range" min="0" max="100" step="0.1" value="26" aria-label="Adjust percentage used">
 <div class="row time"><label for="reset">Local reset time</label><input type="datetime-local" id="reset" required aria-describedby="bad"></div>
+<div id="second-window" hidden>
+<div class="period">Session</div>
+<div class="row"><label for="used2">Session used</label><div class="percent"><input id="used2" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="100" required aria-describedby="bad2">%</div></div>
+<input id="slider2" type="range" min="0" max="100" step="0.1" value="100" aria-label="Adjust session percentage used">
+<div class="row time"><label for="reset2">Session reset</label><input type="datetime-local" id="reset2" required aria-describedby="bad2"></div>
+<p id="bad2" class="error" role="alert"></p>
+</div>
 <div class="sample"><span id="mode">Sample values</span><button id="example">Restore example</button></div>
-<div class="reading" id="result">
+<div id="comparison"><div class="reading" id="result">
+<small id="weekly-label" hidden>Weekly</small>
 <strong id="left">74% left</strong>
 <div class="meter"><span id="fill"></span></div>
-<div id="remaining">Resets in 1 day 16 hours</div>
+<div id="remaining">Resets in 1 day 16 hours</div><small id="widget-hint" hidden></small>
 </div>
+<div class="reading" id="result2" hidden>
+<small>Session</small>
+<strong id="left2"></strong><div class="meter"><span id="fill2"></span></div>
+<div id="remaining2"></div><small id="widget-hint2" hidden></small>
+</div></div>
+<p id="insight" role="status" hidden></p>
 <p id="bad" class="error" role="alert"></p>
 <noscript>Enable JavaScript to calculate a reset.</noscript>
 </div>
